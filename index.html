@@ -1,0 +1,371 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>栖讯 · 只让重要的消息叫醒你</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 rx=%2218%22 fill=%22%23ff8263%22/%3E%3Cpath d=%22M17 20h30v20H30l-9 7v-7h-4z%22 fill=%22white%22/%3E%3Ccircle cx=%2226%22 cy=%2230%22 r=%222%22 fill=%22%23ff8263%22/%3E%3Ccircle cx=%2232%22 cy=%2230%22 r=%222%22 fill=%22%23ff8263%22/%3E%3Ccircle cx=%2238%22 cy=%2230%22 r=%222%22 fill=%22%23ff8263%22/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-theme="mist" data-pet-size="medium">
+  <svg aria-hidden="true" width="0" height="0" style="position:absolute">
+    <defs>
+      <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.8"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M18.7 5.3l-1.4 1.4M6.7 17.3l-1.4 1.4"/></symbol>
+      <symbol id="i-tag" viewBox="0 0 24 24"><path d="M20.2 13.2l-7 7a2 2 0 0 1-2.8 0L3.8 13.6a2 2 0 0 1-.6-1.4V5a2 2 0 0 1 2-2h7.2a2 2 0 0 1 1.4.6l6.4 6.4a2 2 0 0 1 0 3.2Z"/><circle cx="8" cy="8" r="1.3"/></symbol>
+      <symbol id="i-palette" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18h1.2a1.8 1.8 0 0 0 1.4-3l-.6-.8a1.8 1.8 0 0 1 1.4-2.9H17A4 4 0 0 0 21 10.5 8.7 8.7 0 0 0 12 3Z"/><circle cx="7.5" cy="10" r=".8" fill="currentColor" stroke="none"/><circle cx="10" cy="6.7" r=".8" fill="currentColor" stroke="none"/><circle cx="14" cy="6.7" r=".8" fill="currentColor" stroke="none"/><circle cx="16.5" cy="9.4" r=".8" fill="currentColor" stroke="none"/></symbol>
+      <symbol id="i-plug" viewBox="0 0 24 24"><path d="M9 7V3M15 7V3M7 7h10v4a5 5 0 0 1-5 5v0a5 5 0 0 1-5-5V7ZM12 16v5"/></symbol>
+      <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.2 4.2"/></symbol>
+      <symbol id="i-sparkles" viewBox="0 0 24 24"><path d="m12 3 1.4 4.2L17.5 9l-4.1 1.7L12 15l-1.4-4.3L6.5 9l4.1-1.8L12 3ZM19 15l.7 2 2 .8-2 .8-.7 2-.7-2-2-.8 2-.8L19 15ZM5 14l.6 1.7 1.7.7-1.7.6L5 19l-.6-2L2.7 16.4l1.7-.7L5 14Z"/></symbol>
+      <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.2 4.2L19 7"/></symbol>
+      <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3 2"/></symbol>
+      <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m7 9 5 5 5-5"/></symbol>
+      <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 5 6v5c0 4.6 2.8 8.3 7 10 4.2-1.7 7-5.4 7-10V6l-7-3Z"/><path d="m9 12 2 2 4-4"/></symbol>
+      <symbol id="i-x" viewBox="0 0 24 24"><path d="m7 7 10 10M17 7 7 17"/></symbol>
+      <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+      <symbol id="i-message" viewBox="0 0 24 24"><path d="M20 15a2 2 0 0 1-2 2H9l-5 3V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v9Z"/><path d="M8 9h8M8 13h5"/></symbol>
+      <g id="pet-head-art">
+        <path d="M83 107c-5-29 8-55 29-69l13-24 23 15 23-15 13 24c21 14 34 40 29 69-5 34-31 55-65 55s-60-21-65-55Z" fill="#fffdfb" stroke="#303858" stroke-width="4" stroke-linejoin="round"/>
+        <path d="m124 42 24 15-22 18c-5-7-8-13-10-20Z" fill="var(--accent-soft)" stroke="#303858" stroke-width="2.5" stroke-linejoin="round"/>
+        <path d="m176 42-24 15 22 18c5-7 8-13 10-20Z" fill="var(--accent-soft)" stroke="#303858" stroke-width="2.5" stroke-linejoin="round"/>
+        <ellipse class="eye eye-left" cx="123" cy="105" rx="7" ry="10" fill="#303858"/>
+        <ellipse class="eye eye-right" cx="177" cy="105" rx="7" ry="10" fill="#303858"/>
+        <circle cx="125" cy="101" r="2.4" fill="#fff"/>
+        <circle cx="179" cy="101" r="2.4" fill="#fff"/>
+        <ellipse cx="106" cy="124" rx="11" ry="6" fill="#ffb5a6" opacity=".72"/>
+        <ellipse cx="194" cy="124" rx="11" ry="6" fill="#ffb5a6" opacity=".72"/>
+        <path d="M145 119c2 4 8 4 10 0" fill="var(--accent)" stroke="#303858" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M150 122v5m0 0c-4 5-9 4-12 1m12-1c4 5 9 4 12 1" fill="none" stroke="#303858" stroke-width="2.4" stroke-linecap="round"/>
+      </g>
+    </defs>
+  </svg>
+
+  <main class="scene" id="scene">
+    <header class="desktop-meta" aria-hidden="true">
+      <span class="meta-chip"><span class="status-dot"></span><span id="desktopDate">12月1日 · 周二</span></span>
+      <span class="meta-chip"><svg class="icon" style="width:12px;height:12px"><use href="#i-shield"/></svg>本地守候中 · 聊天内容不上传</span>
+    </header>
+
+    <section class="app-window" id="appWindow" aria-label="栖讯重要消息助手">
+      <aside class="sidebar">
+        <div class="brand">
+          <span class="brand-mark"><svg class="icon"><use href="#i-message"/></svg></span>
+          <span class="brand-name">栖讯<small>QIXUN</small></span>
+        </div>
+        <nav class="nav-list" aria-label="主导航">
+          <button class="nav-item active" type="button" data-view="today" aria-current="page">
+            <svg class="icon"><use href="#i-sun"/></svg><span class="nav-label">今天</span><span class="nav-badge" data-pending-count>4</span>
+          </button>
+          <button class="nav-item" type="button" data-view="keywords">
+            <svg class="icon"><use href="#i-tag"/></svg><span class="nav-label">关键词</span>
+          </button>
+          <button class="nav-item" type="button" data-view="appearance">
+            <svg class="icon"><use href="#i-palette"/></svg><span class="nav-label">外观</span>
+          </button>
+          <button class="nav-item" type="button" data-view="sources">
+            <svg class="icon"><use href="#i-plug"/></svg><span class="nav-label">消息来源</span>
+          </button>
+        </nav>
+        <div class="sidebar-spacer"></div>
+        <div class="sidebar-card">
+          <div class="sidebar-card-head"><svg class="icon"><use href="#i-sparkles"/></svg>小栖守门中</div>
+          <p>今天替你掠过 127 条群聊，只叫醒你 6 次。</p>
+        </div>
+        <button class="profile-chip" type="button" aria-label="打开个人设置">
+          <span class="profile-avatar">林</span>
+          <span class="profile-copy">林同学<span>个人空间</span></span>
+          <svg class="icon" style="width:15px;height:15px;color:rgba(255,255,255,.4)"><use href="#i-chevron"/></svg>
+        </button>
+      </aside>
+
+      <main class="main">
+        <header class="main-toolbar">
+          <div class="page-context">
+            <span class="page-context-mark"><svg class="icon"><use href="#i-sun"/></svg></span>
+            <div><strong id="pageTitle">今天</strong><span id="pageSubtitle">从群聊噪音里，留下真正要紧的事</span></div>
+          </div>
+          <div class="toolbar-actions">
+            <label class="search-box">
+              <svg class="icon"><use href="#i-search"/></svg>
+              <span class="sr-only">搜索待办</span>
+              <input id="searchInput" type="search" placeholder="搜索消息 / 关键词" autocomplete="off">
+            </label>
+            <button class="demo-button" id="simulateTop" type="button" title="模拟收到一条重要消息">
+              <svg class="icon"><use href="#i-sparkles"/></svg><span>测试新消息</span>
+            </button>
+            <button class="icon-button" id="minimizeApp" type="button" title="收起到桌面边缘" aria-label="收起栖讯到桌面边缘">
+              <svg class="icon"><use href="#i-minus"/></svg>
+            </button>
+          </div>
+        </header>
+
+        <div class="content-scroll" id="contentScroll">
+          <section class="view active" id="view-today" data-view-panel="today">
+            <div class="hero">
+              <div class="hero-copy">
+                <p class="eyebrow"><span class="eyebrow-dot"></span><span id="greeting">下午好，今天也只处理要紧的</span></p>
+                <h1>今天，只剩<br><em><span data-pending-count>4</span> 件</em>要紧事</h1>
+                <p class="hero-sub">小栖已经把 @全体成员、截止提醒和临时变更摘了出来。完成一件，就少一件。</p>
+              </div>
+              <div class="hero-funnel" aria-label="今日消息经过筛选">
+                <div class="funnel-step"><b id="scannedCount">127</b><span>条群聊消息</span></div>
+                <span class="funnel-arrow"></span>
+                <div class="funnel-step"><b id="importantCount">6</b><span>条值得留意</span></div>
+                <span class="funnel-arrow"></span>
+                <div class="funnel-step highlight"><b data-pending-count>4</b><span>项待办</span></div>
+              </div>
+            </div>
+
+            <div class="filter-row">
+              <div class="filter-tabs" role="tablist" aria-label="筛选待办">
+                <button class="filter-tab active" type="button" role="tab" data-filter="pending" aria-selected="true">待处理 <span class="filter-count" data-filter-count="pending">4</span></button>
+                <button class="filter-tab" type="button" role="tab" data-filter="urgent" aria-selected="false">今天截止 <span class="filter-count" data-filter-count="urgent">2</span></button>
+                <button class="filter-tab" type="button" role="tab" data-filter="group" aria-selected="false">来自群聊 <span class="filter-count" data-filter-count="group">4</span></button>
+                <button class="filter-tab" type="button" role="tab" data-filter="completed" aria-selected="false">已完成 <span class="filter-count" data-filter-count="completed">2</span></button>
+              </div>
+              <span class="list-caption"><svg class="icon"><use href="#i-shield"/></svg>已按重要度排序</span>
+            </div>
+
+            <section class="task-list" id="taskList" aria-live="polite"></section>
+          </section>
+
+          <section class="view" id="view-keywords" data-view-panel="keywords">
+            <div class="settings-view">
+              <div class="settings-hero">
+                <div>
+                  <p class="eyebrow"><span class="eyebrow-dot"></span>你的重要信号</p>
+                  <h1>让关键词替你守门</h1>
+                  <p>当群聊里出现这些词，小栖会结合上下文判断是否值得提醒，并把原消息整理成一条可执行的待办。</p>
+                </div>
+                <svg class="icon"><use href="#i-tag"/></svg>
+              </div>
+              <div class="settings-panel">
+                <div class="settings-panel-header">
+                  <div><h2>已启用的关键词</h2><p>关键词命中后，仍会经过重要度判断，避免把所有闲聊都推送给你。</p></div>
+                </div>
+                <div class="keyword-cloud" id="keywordCloud" aria-live="polite"></div>
+                <form class="keyword-add-row" id="keywordForm">
+                  <input class="keyword-input" id="keywordInput" maxlength="18" placeholder="输入你自己在意的词，例如：答辩、报销、值班" aria-label="添加自定义关键词">
+                  <button class="primary-button" type="submit"><svg class="icon"><use href="#i-plus"/></svg>添加关键词</button>
+                </form>
+                <p class="suggestion-label">小栖推荐，点一下即可启用</p>
+                <div class="suggestions" id="suggestions"></div>
+              </div>
+              <div class="settings-panel">
+                <div class="settings-panel-header">
+                  <div><h2>判断方式</h2><p>控制小栖什么时候只安静记录，什么时候立刻提醒你。</p></div>
+                </div>
+                <div class="setting-row">
+                  <div class="setting-copy"><strong>智能摘要</strong><span>把长消息压缩成一句行动项，保留时间、地点和截止日期。</span></div>
+                  <button class="switch" type="button" role="switch" aria-checked="true" data-setting="summary"></button>
+                </div>
+                <div class="setting-row">
+                  <div class="setting-copy"><strong>重要消息声音</strong><span>仅当应用收起时播放轻提示音，同一条消息不重复响。</span></div>
+                  <button class="switch" type="button" role="switch" aria-checked="false" data-setting="sound"></button>
+                </div>
+                <div class="setting-row">
+                  <div class="setting-copy"><strong>合并相似通知</strong><span>同一个群在两分钟内的多条相关消息，只生成一条待办。</span></div>
+                  <button class="switch" type="button" role="switch" aria-checked="true" data-setting="merge"></button>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="view" id="view-appearance" data-view-panel="appearance">
+            <div class="settings-view">
+              <div class="settings-hero">
+                <div>
+                  <p class="eyebrow"><span class="eyebrow-dot"></span>把你的桌面变轻一点</p>
+                  <h1>颜色随你，重要不漏</h1>
+                  <p>选一套和桌面搭得上的配色。小栖和界面会一起换装，不会只在设置页里“假装变了”。</p>
+                </div>
+                <svg class="icon"><use href="#i-palette"/></svg>
+              </div>
+              <div class="settings-panel">
+                <div class="settings-panel-header">
+                  <div><h2>桌面配色</h2><p>选择后立即应用，并记住你的选择。</p></div>
+                </div>
+                <div class="theme-grid" id="themeGrid">
+                  <button class="theme-option selected" type="button" data-theme-option="mist">
+                    <span class="theme-swatch" style="background:#dce9ff"><i style="background:#ff8263"></i><i style="background:#596bd8"></i><i style="background:#283254"></i></span>
+                    <b>雾蓝汽水</b><span>清爽 · 元气</span>
+                  </button>
+                  <button class="theme-option" type="button" data-theme-option="mint">
+                    <span class="theme-swatch" style="background:#e0f3ea"><i style="background:#52a88b"></i><i style="background:#438cb9"></i><i style="background:#24474a"></i></span>
+                    <b>薄荷奶糖</b><span>安静 · 专注</span>
+                  </button>
+                  <button class="theme-option" type="button" data-theme-option="grape">
+                    <span class="theme-swatch" style="background:#eee7ff"><i style="background:#de729e"></i><i style="background:#7463cb"></i><i style="background:#3e3058"></i></span>
+                    <b>葡萄气泡</b><span>柔软 · 俏皮</span>
+                  </button>
+                  <button class="theme-option" type="button" data-theme-option="lemon">
+                    <span class="theme-swatch" style="background:#f4f2d7"><i style="background:#d9992c"></i><i style="background:#3f7e8c"></i><i style="background:#304b4e"></i></span>
+                    <b>柠檬海盐</b><span>明亮 · 松弛</span>
+                  </button>
+                </div>
+                <div class="appearance-row">
+                  <div class="setting-copy"><strong>桌宠大小</strong><span>它会根据屏幕边缘自动调整探头位置。</span></div>
+                  <div class="size-toggle" id="sizeToggle">
+                    <button type="button" data-size="small">小</button>
+                    <button class="active" type="button" data-size="medium">中</button>
+                    <button type="button" data-size="large">大</button>
+                  </div>
+                </div>
+                <div class="setting-row" style="margin-top:18px">
+                  <div class="setting-copy"><strong>桌宠动效</strong><span>关闭后保留状态提示，但不再播放呼吸和眨眼动画。</span></div>
+                  <button class="switch" type="button" role="switch" aria-checked="true" data-setting="motion"></button>
+                </div>
+              </div>
+              <div class="settings-panel">
+                <div class="settings-panel-header">
+                  <div><h2>收起行为</h2><p>不用的时候，小栖只从屏幕边缘探出一个脑袋。</p></div>
+                </div>
+                <div class="setting-row">
+                  <div class="setting-copy"><strong>靠边探头</strong><span>点击脑袋立即打开栖讯，未读数字会一直挂在头上。</span></div>
+                  <button class="switch" type="button" role="switch" aria-checked="true" data-setting="peek"></button>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="view" id="view-sources" data-view-panel="sources">
+            <div class="settings-view">
+              <div class="settings-hero">
+                <div>
+                  <p class="eyebrow"><span class="eyebrow-dot"></span>只读取，不打扰</p>
+                  <h1>把重要的消息接到这里</h1>
+                  <p>这个原型使用模拟消息演示完整流程。正式版本会在获得系统通知权限后，在本机读取并判断重要消息。</p>
+                </div>
+                <svg class="icon"><use href="#i-plug"/></svg>
+              </div>
+              <div class="settings-panel">
+                <div class="settings-panel-header">
+                  <div><h2>消息来源</h2><p>选择允许栖讯读取通知的应用。</p></div>
+                  <span style="color:var(--mint);font-size:10px;font-weight:600">3 个在线</span>
+                </div>
+                <div class="source-settings">
+                  <div class="source-setting-row">
+                    <span class="source-logo source-wechat">微</span>
+                    <span class="source-setting-copy"><strong>微信</strong><span>群聊、私聊与@提醒</span></span>
+                    <button class="switch" type="button" role="switch" aria-checked="true" data-source="wechat"></button>
+                  </div>
+                  <div class="source-setting-row">
+                    <span class="source-logo source-qq">Q</span>
+                    <span class="source-setting-copy"><strong>QQ</strong><span>班级群、校园群与课程通知</span></span>
+                    <button class="switch" type="button" role="switch" aria-checked="true" data-source="qq"></button>
+                  </div>
+                  <div class="source-setting-row">
+                    <span class="source-logo source-feishu">飞</span>
+                    <span class="source-setting-copy"><strong>飞书</strong><span>工作群、日程与审批提醒</span></span>
+                    <button class="switch" type="button" role="switch" aria-checked="true" data-source="feishu"></button>
+                  </div>
+                  <div class="source-setting-row">
+                    <span class="source-logo source-dingtalk">钉</span>
+                    <span class="source-setting-copy"><strong>钉钉</strong><span>企业群与考勤通知</span></span>
+                    <button class="switch" type="button" role="switch" aria-checked="false" data-source="dingtalk"></button>
+                  </div>
+                </div>
+                <div class="privacy-note">
+                  <svg class="icon"><use href="#i-shield"/></svg>
+                  <span>聊天原文只在你的设备上处理。栖讯只保留整理后的待办和必要的原消息引用，不训练、不上传你的聊天内容。</span>
+                </div>
+              </div>
+              <div class="settings-panel">
+                <div class="settings-panel-header">
+                  <div><h2>权限状态</h2><p>正式版需要系统通知读取权限；演示版无需授权。</p></div>
+                </div>
+                <div class="setting-row">
+                  <div class="setting-copy"><strong>允许读取本地通知</strong><span>开启后，栖讯才能从已选择的应用中捕捉重要消息。</span></div>
+                  <button class="switch" type="button" role="switch" aria-checked="true" data-setting="permission"></button>
+                </div>
+                <div class="setting-row">
+                  <div class="setting-copy"><strong>开机自动运行</strong><span>启动后在屏幕边缘安静待命。</span></div>
+                  <button class="switch" type="button" role="switch" aria-checked="false" data-setting="launch"></button>
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+      </main>
+
+      <aside class="insights" aria-label="今日摘要">
+        <div class="insight-heading">
+          <span class="mini-avatar"><svg viewBox="70 18 160 145" aria-hidden="true"><use href="#pet-head-art"/></svg></span>
+          <div><strong>小栖的守门报告</strong><span>只报重要，不报热闹</span></div>
+        </div>
+        <div class="guard-card">
+          <div class="guard-top">
+            <div><span>今日扫描</span><div class="guard-score"><span id="rightScanned">127</span><small>条</small></div></div>
+            <div class="progress-ring" id="progressRing" style="--progress:33"><b id="progressText">33%</b></div>
+          </div>
+          <div class="guard-divider"></div>
+          <div class="guard-list">
+            <div class="guard-row"><span>捞起重要消息</span><strong id="rightImportant">6</strong></div>
+            <div class="guard-row"><span>正在等你处理</span><strong data-pending-count>4</strong></div>
+            <div class="guard-row"><span>已经完成</span><strong data-completed-count>2</strong></div>
+          </div>
+          <div class="mini-bars" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+        </div>
+        <div class="source-section">
+          <div class="section-label">正在监听 <span>本地处理</span></div>
+          <div class="source-mini-list">
+            <div class="source-mini"><span class="source-logo source-wechat">微</span><span>微信</span><b>在线</b></div>
+            <div class="source-mini"><span class="source-logo source-qq">Q</span><span>QQ</span><b>在线</b></div>
+            <div class="source-mini"><span class="source-logo source-feishu">飞</span><span>飞书</span><b>在线</b></div>
+          </div>
+        </div>
+        <div class="insights-spacer"></div>
+        <div class="pet-tip"><b>小栖提示：</b>点右上角“—”收起应用，它会缩到屏幕边缘，只露出一个脑袋。</div>
+        <button class="simulate-button" id="simulateSide" type="button"><svg class="icon"><use href="#i-sparkles"/></svg>演示一条重要消息</button>
+      </aside>
+    </section>
+
+    <nav class="mobile-nav" aria-label="移动端主导航">
+      <button class="mobile-nav-item active" type="button" data-view="today" aria-current="page"><svg class="icon"><use href="#i-sun"/></svg><span>今天</span><b data-mobile-pending>4</b></button>
+      <button class="mobile-nav-item" type="button" data-view="keywords"><svg class="icon"><use href="#i-tag"/></svg><span>关键词</span></button>
+      <button class="mobile-nav-item" type="button" data-view="appearance"><svg class="icon"><use href="#i-palette"/></svg><span>外观</span></button>
+      <button class="mobile-nav-item" type="button" data-view="sources"><svg class="icon"><use href="#i-plug"/></svg><span>来源</span></button>
+    </nav>
+    <aside class="pet-rail" aria-label="桌宠小栖">
+      <div class="pet-stage">
+        <div class="pet-bubble" id="petBubble">4 条重要的，<br>我都替你看着。</div>
+        <button class="pet-button" id="petButton" type="button" aria-label="打开栖讯，有 4 条重要消息">
+          <span class="pet-unread" id="petUnread">4</span>
+          <svg class="pet-svg" viewBox="0 0 300 340" aria-hidden="true">
+            <ellipse cx="150" cy="315" rx="74" ry="12" fill="rgba(46,55,92,.12)"/>
+            <g class="pet-tail">
+              <path d="M219 252c41-8 55-45 28-58-18-9-27 8-16 20" fill="none" stroke="#fff" stroke-width="20" stroke-linecap="round"/>
+              <path d="M219 252c41-8 55-45 28-58-18-9-27 8-16 20" fill="none" stroke="#303858" stroke-width="4" stroke-linecap="round"/>
+            </g>
+            <g class="pet-body">
+              <path d="M77 205c-11-29 6-53 37-53h72c31 0 48 24 37 53l-15 69c-5 21-22 33-45 33h-26c-23 0-40-12-45-33l-15-69Z" fill="#fffdfb" stroke="#303858" stroke-width="4"/>
+              <path d="m90 247 60 29 60-29" fill="var(--accent-soft)" stroke="#303858" stroke-width="3.5" stroke-linejoin="round"/>
+              <rect x="112" y="181" width="76" height="37" rx="9" fill="var(--accent)" stroke="#303858" stroke-width="3.5"/>
+              <path d="m113 183 37 25 37-25" fill="none" stroke="#303858" stroke-width="3.2" stroke-linejoin="round"/>
+              <circle cx="150" cy="201" r="4.5" fill="#fff"/>
+              <path d="M80 221c-23 3-28 22-10 28 11 3 18-3 21-11M220 221c23 3 28 22 10 28-11 3-18-3-21-11" fill="#fffdfb" stroke="#303858" stroke-width="4" stroke-linecap="round"/>
+            </g>
+            <use href="#pet-head-art"/>
+          </svg>
+        </button>
+        <div class="pet-label"><strong>小栖</strong><span><i></i>重要消息守门员</span></div>
+        <span class="pet-float-note">点击小栖打开栖讯</span>
+      </div>
+    </aside>
+
+    <button class="edge-peek" id="edgePeek" type="button" aria-label="打开栖讯，有 4 条重要消息">
+      <span class="peek-badge" id="peekBadge">4</span>
+      <svg class="peek-head" viewBox="70 18 160 145" aria-hidden="true"><use href="#pet-head-art"/></svg>
+      <span class="peek-hint">叫我</span>
+    </button>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <div class="celebration" id="celebration" aria-hidden="true"></div>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
+
+
